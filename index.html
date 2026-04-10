@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Graph</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header>
+    <h1>Network Graph</h1>
+    <span class="badge">D3 v7</span>
+  </header>
+
+  <div class="app-body">
+
+    <!-- ── sidebar ── -->
+    <aside>
+
+      <!-- search -->
+      <section>
+        <h2>Search</h2>
+        <div class="search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2" stroke-linecap="round"
+               stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input id="search-input" type="text" placeholder="Find a node…" />
+        </div>
+      </section>
+
+      <!-- filter -->
+      <section>
+        <h2>Filter by Group</h2>
+        <select id="group-filter">
+          <option value="all">All groups</option>
+        </select>
+      </section>
+
+      <!-- controls -->
+      <section>
+        <h2>Controls</h2>
+        <div class="btn-group">
+          <button id="reheat-btn">⚡ Reheat Layout</button>
+          <button id="reset-btn">↺ Reset Graph</button>
+        </div>
+      </section>
+
+      <!-- stats -->
+      <section>
+        <h2>Statistics</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="value" id="stat-nodes">—</span>
+            <span class="label">Nodes</span>
+          </div>
+          <div class="stat-card">
+            <span class="value" id="stat-links">—</span>
+            <span class="label">Edges</span>
+          </div>
+          <div class="stat-card">
+            <span class="value" id="stat-groups">—</span>
+            <span class="label">Groups</span>
+          </div>
+          <div class="stat-card">
+            <span class="value" id="stat-avg-degree">—</span>
+            <span class="label">Avg Degree</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- legend -->
+      <section>
+        <h2>Legend</h2>
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#4e79a7"></div>
+            <span>Group 1</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#f28e2b"></div>
+            <span>Group 2</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#e15759"></div>
+            <span>Group 3</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-dot" style="background:#76b7b2"></div>
+            <span>Group 4</span>
+          </div>
+        </div>
+      </section>
+
+    </aside>
+
+    <!-- ── graph canvas ── -->
+    <div id="graph-container">
+      <!-- SVG injected by graph.js -->
+      <div class="hint">
+        Scroll to zoom &nbsp;·&nbsp; Drag to pan &nbsp;·&nbsp; Click node to highlight
+      </div>
+    </div>
+
+  </div><!-- /.app-body -->
+
+  <div id="tooltip"></div>
+
+  <!-- D3 v7 (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <!-- Graph data & logic -->
+  <script src="data.js"></script>
+  <script src="graph.js"></script>
+
+</body>
+</html>
