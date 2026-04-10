@@ -5,7 +5,7 @@ An interactive force-directed network graph built with **D3.js v7**.
 ## Features
 
 - Force-directed layout with collision detection
-- Node highlighting — click a node to highlight its neighbourhood
+- Node highlighting — click a node to highlight its neighborhood
 - Tooltip with node name, group, and connection count
 - Search — filter by node name in real-time
 - Group filter — show only nodes belonging to a selected group

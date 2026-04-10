@@ -55,29 +55,29 @@
   }
 
   /* ── highlight helpers ─────────────────────────────── */
-  function getNeighbours(d) {
-    const neighbours = new Set([d.id]);
+  function getNeighbors(d) {
+    const neighbors = new Set([d.id]);
     simulation.force("link").links().forEach(l => {
-      if (l.source.id === d.id) neighbours.add(l.target.id);
-      if (l.target.id === d.id) neighbours.add(l.source.id);
+      if (l.source.id === d.id) neighbors.add(l.target.id);
+      if (l.target.id === d.id) neighbors.add(l.source.id);
     });
-    return neighbours;
+    return neighbors;
   }
 
-  function applyHighlight(neighbours) {
+  function applyHighlight(neighbors) {
     nodeGroup.selectAll("circle")
-      .classed("dimmed",      nd => !neighbours.has(nd.id))
-      .classed("highlighted", nd =>  neighbours.has(nd.id) && nd.id !== selectedNode?.id)
+      .classed("dimmed",      nd => !neighbors.has(nd.id))
+      .classed("highlighted", nd =>  neighbors.has(nd.id) && nd.id !== selectedNode?.id)
       .classed("selected",    nd =>  nd.id === selectedNode?.id);
 
     labelGroup.selectAll("text")
-      .classed("dimmed", nd => !neighbours.has(nd.id));
+      .classed("dimmed", nd => !neighbors.has(nd.id));
 
     linkGroup.selectAll("line")
       .classed("dimmed", l =>
-        !neighbours.has(l.source.id) || !neighbours.has(l.target.id))
+        !neighbors.has(l.source.id) || !neighbors.has(l.target.id))
       .classed("active", l =>
-         neighbours.has(l.source.id) && neighbours.has(l.target.id));
+         neighbors.has(l.source.id) && neighbors.has(l.target.id));
   }
 
   function clearHighlight() {
@@ -184,7 +184,7 @@
           clearHighlight();
         } else {
           selectedNode = d;
-          applyHighlight(getNeighbours(d));
+          applyHighlight(getNeighbors(d));
         }
       })
       .call(drag(simulation));
@@ -210,7 +210,7 @@
           clearHighlight();
         } else {
           selectedNode = d;
-          applyHighlight(getNeighbours(d));
+          applyHighlight(getNeighbors(d));
         }
       });
 
@@ -270,7 +270,7 @@
       );
       if (match) {
         selectedNode = match;
-        applyHighlight(getNeighbours(match));
+        applyHighlight(getNeighbors(match));
       }
     });
 
